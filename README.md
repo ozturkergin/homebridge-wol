@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/banner.png">
+  <img src="https://raw.githubusercontent.com/ozturkergin/homebridge-wol/main/.github/banner.png">
 </p>
 
 # A Wake on Lan plugin for Homebridge
@@ -10,10 +10,16 @@
 
 ## Quick Start
 
-To install the plugin using a `.tgz` file over SSH, you can use the `hb-service add` command:
+Install the plugin through the Homebridge UI by searching for `homebridge-wol-ergin`, or install it via the command line:
 
 ```bash
-ssh <user>@<host> "sudo hb-service add homebridge-wol-ergin@https://github.com/ozturkergin/homebridge-wol/raw/main/homebridge-wol-ergin-1.0.0.tgz"
+npm install -g homebridge-wol-ergin
+```
+
+Or using `hb-service`:
+
+```bash
+sudo hb-service add homebridge-wol-ergin
 ```
 
 Add your devices to your `config.json`:

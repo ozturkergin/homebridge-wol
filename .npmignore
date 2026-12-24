@@ -5,3 +5,5 @@ src
 integration
 .*
 tsconfig.json
+*.tgz
+

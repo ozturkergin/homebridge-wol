@@ -6,6 +6,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "lint": "tsc --noEmit && eslint \"src/**/*.{js,ts}\" --quiet --fix",
     "test": "rm -rf integration/homebridge-wol/accessories integration/homebridge-wol/persist && cd integration/homebridge-wol && npm install && npm exec homebridge --insecure --plugin-path node_modules --user-storage-path ./ | tee log.txt"
   },
@@ -18,8 +19,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/ozturkergin/homebridge-wol.git"
+    "url": "git+https://github.com/ozturkergin/homebridge-wol.git"
   },
+  "bugs": {
+    "url": "https://github.com/ozturkergin/homebridge-wol/issues"
+  },
+  "homepage": "https://github.com/ozturkergin/homebridge-wol#readme",
   "author": "Ergin",
   "contributors": [],
   "license": "MIT",
