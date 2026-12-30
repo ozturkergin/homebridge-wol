@@ -30,7 +30,7 @@ export class NetworkDeviceConfig {
 
   logLevel: NetworkDeviceLogLevel = NetworkDeviceLogLevel.Info;
 
-  returnEarly = false;
+  returnEarly = true;
 
   constructor(config: AccessoryConfig) {
     // WARNING!

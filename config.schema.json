@@ -154,9 +154,9 @@
       },
       "returnEarly": {
         "title": "Return early",
-        "description": "Whether or not to let the plugin return early to mitigate Siri issue.",
+        "description": "Return immediately to HomeKit while wake/shutdown cycles run in the background, preventing Homebridge slow-handler and timeout (-70408) errors.",
         "type": "boolean",
-        "default": false
+        "default": true
       }
     }
   },

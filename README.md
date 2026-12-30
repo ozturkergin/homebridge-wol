@@ -159,7 +159,7 @@ _Note: these settings render those mentioned in the above section useless._
 
 | Key         | Description                                                                                                                                                |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| returnEarly | Whether or not to let the plugin return early to mitigate Siri issue. Defaults to `false` |
+| returnEarly | Return immediately to HomeKit while wake/shutdown cycles run in the background, preventing Homebridge slow-handler and timeout (`-70408`) errors. Defaults to `true` |
 
 <a id="lifecycle"></a>
 

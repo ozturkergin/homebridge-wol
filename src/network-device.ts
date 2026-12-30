@@ -132,17 +132,29 @@ export default class NetworkDevice {
     if (shouldBeOnline) {
       this.log.info("Awake cycle started");
 
-      // Conditionally wait for the wake cycle to complete to mitigate Siri issue
-      // Conditionally wait for the wake cycle to complete to mitigate Siri issue
-      if (this.config.returnEarly) this.wake();
-      else await this.wake();
+      if (this.config.returnEarly) {
+        callback(null);
+        this.wake().catch((error) => {
+          this.log.error("An unexpected error occurred during wake cycle");
+          this.log.debug(`${error}`);
+        });
+        return;
+      }
+
+      await this.wake();
     } else {
       this.log.info("Shutdown cycle started");
 
-      // Conditionally wait for the wake cycle to complete to mitigate Siri issue
-      // Conditionally wait for the wake cycle to complete to mitigate Siri issue
-      if (this.config.returnEarly) this.shutdown();
-      else await this.shutdown();
+      if (this.config.returnEarly) {
+        callback(null);
+        this.shutdown().catch((error) => {
+          this.log.error("An unexpected error occurred during shutdown cycle");
+          this.log.debug(`${error}`);
+        });
+        return;
+      }
+
+      await this.shutdown();
     }
 
     callback(null);
